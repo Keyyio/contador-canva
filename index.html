@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .countdown {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+        
+        .number-container {
+            text-align: center;
+            min-width: 140px;
+            padding: 0 5px;
+        }
+        
+        .number {
+            font-size: 70px;
+            font-weight: 800;
+            color: #614124;
+            letter-spacing: 15px;
+            line-height: 1;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+        
+        .separator {
+            font-size: 60px;
+            color: #614124;
+            opacity: 0.3;
+            margin: 0 15px;
+            line-height: 70px;
+            font-weight: 200;
+        }
+        
+        @media (max-width: 900px) {
+            .number {
+                font-size: 60px;
+                letter-spacing: 12px;
+            }
+            
+            .separator {
+                font-size: 50px;
+                margin: 0 10px;
+            }
+            
+            .number-container {
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .number {
+                font-size: 50px;
+                letter-spacing: 10px;
+            }
+            
+            .separator {
+                font-size: 40px;
+                margin: 0 8px;
+            }
+            
+            .number-container {
+                min-width: 100px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .countdown {
+                gap: 5px;
+            }
+            
+            .number {
+                font-size: 40px;
+                letter-spacing: 8px;
+            }
+            
+            .separator {
+                font-size: 35px;
+                margin: 0 5px;
+            }
+            
+            .number-container {
+                min-width: 85px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .number {
+                font-size: 35px;
+                letter-spacing: 6px;
+            }
+            
+            .separator {
+                font-size: 30px;
+                margin: 0 4px;
+            }
+            
+            .number-container {
+                min-width: 75px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown" id="countdown">
+        <div class="number-container">
+            <div class="number" id="days">000</div>
+        </div>
+        
+        <div class="separator">|</div>
+        
+        <div class="number-container">
+            <div class="number" id="hours">00</div>
+        </div>
+        
+        <div class="separator">|</div>
+        
+        <div class="number-container">
+            <div class="number" id="minutes">00</div>
+        </div>
+        
+        <div class="separator">|</div>
+        
+        <div class="number-container">
+            <div class="number" id="seconds">00</div>
+        </div>
+    </div>
+
+    <script>
+        const TARGET_DATE = new Date('October 10, 2026 00:00:00').getTime();
+        
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const timeLeft = TARGET_DATE - now;
+            
+            if (timeLeft < 0) {
+                daysEl.textContent = '000';
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            daysEl.textContent = days.toString().padStart(3, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
